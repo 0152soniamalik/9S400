@@ -1,5 +1,1339 @@
-div{
-    background-color: aquamarine;
-    height:200px;
-    width: 200px;
+/* ===========================
+   GOOGLE RESET
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+    background:#07140d;
+    color:#fff;
+    overflow-x:hidden;
+    min-height:100vh;
+    position:relative;
+
+}
+
+/* ===========================
+        BACKGROUND
+=========================== */
+
+body::before{
+
+    content:"";
+
+    position:fixed;
+
+    width:100%;
+    height:100%;
+
+    left:0;
+    top:0;
+
+    background:
+
+    radial-gradient(circle at top,#2a5f35 0%,transparent 35%),
+
+    radial-gradient(circle at bottom,#12321f 0%,transparent 45%),
+
+    #07140d;
+
+    z-index:-5;
+
+}
+
+/* subtle noise */
+
+body::after{
+
+    content:"";
+
+    position:fixed;
+
+    inset:0;
+
+    opacity:.03;
+
+    background-image:
+    radial-gradient(#ffffff 1px, transparent 1px);
+
+    background-size:18px 18px;
+
+    pointer-events:none;
+
+    z-index:-4;
+
+}
+
+/* ===========================
+      MOUSE LIGHT
+=========================== */
+
+#cursor-light{
+
+    position:fixed;
+
+    width:350px;
+    height:350px;
+
+    border-radius:50%;
+
+    pointer-events:none;
+
+    background:
+
+    radial-gradient(circle,
+    rgba(126,221,129,.22),
+    transparent 70%);
+
+    transform:translate(-50%,-50%);
+
+    z-index:-1;
+
+    transition:
+
+    left .08s linear,
+    top .08s linear;
+
+}
+
+/* ===========================
+          NAVBAR
+=========================== */
+
+nav{
+
+    width:100%;
+
+    height:90px;
+
+    padding:0 8%;
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    backdrop-filter:blur(18px);
+
+    background:rgba(10,10,10,.55);
+
+    border-bottom:1px solid rgba(255,255,255,.08);
+
+    z-index:999;
+
+    transition:.4s;
+
+}
+
+nav:hover{
+
+    background:rgba(10,10,10,.82);
+
+}
+
+/* Logo */
+
+.logo{
+
+    font-size:26px;
+
+    font-weight:800;
+
+    letter-spacing:6px;
+
+    color:#F8D47A;
+
+    cursor:pointer;
+
+    transition:.4s;
+
+}
+
+.logo:hover{
+
+    text-shadow:
+
+    0 0 15px #F8D47A,
+
+    0 0 35px #F8D47A;
+
+}
+
+/* Navigation Links */
+
+nav ul{
+
+    display:flex;
+
+    list-style:none;
+
+    gap:45px;
+
+}
+
+nav ul li{
+
+    position:relative;
+
+}
+
+nav ul li a{
+
+    text-decoration:none;
+
+    color:white;
+
+    font-size:16px;
+
+    font-weight:500;
+
+    transition:.35s;
+
+}
+
+/* underline animation */
+
+nav ul li::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:0%;
+
+    height:2px;
+
+    left:50%;
+
+    bottom:-10px;
+
+    transform:translateX(-50%);
+
+    background:#F8D47A;
+
+    transition:.4s;
+
+}
+
+nav ul li:hover::after{
+
+    width:100%;
+
+}
+
+nav ul li:hover a{
+
+    color:#F8D47A;
+
+}
+
+/* Button */
+
+nav button{
+
+    padding:14px 28px;
+
+    border-radius:50px;
+
+    border:1px solid #F8D47A;
+
+    background:transparent;
+
+    color:#F8D47A;
+
+    font-size:15px;
+
+    font-weight:600;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    cursor:pointer;
+
+    transition:.4s;
+
+}
+
+nav button:hover{
+
+    background:#F8D47A;
+
+    color:#111;
+
+    transform:translateY(-3px);
+
+    box-shadow:
+
+    0 0 25px rgba(248,212,122,.35);
+
+}
+
+/* ===========================
+        HERO SECTION
+=========================== */
+
+.hero{
+
+    width:100%;
+
+    min-height:100vh;
+
+    padding:150px 8% 70px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:80px;
+
+}
+
+/* Left Content */
+
+.hero-content{
+
+    flex:1;
+
+}
+
+.hero-content p{
+
+    color:#F8D47A;
+
+    letter-spacing:4px;
+
+    font-size:14px;
+
+    margin-bottom:18px;
+
+    text-transform:uppercase;
+
+}
+
+.hero-content h1{
+
+    font-family:'Playfair Display',serif;
+    font-size:72px;
+
+    line-height:1.1;
+
+    font-weight:800;
+
+    margin-bottom:24px;
+
+}
+
+.hero-content span{
+
+    display:block;
+
+    color:#d9e8dd;
+
+    font-size:18px;
+
+    line-height:34px;
+
+    max-width:620px;
+
+}
+
+.hero-badges{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:12px;
+
+    margin-top:24px;
+
+}
+
+.hero-badges span{
+
+    padding:10px 16px;
+
+    border-radius:999px;
+
+    border:1px solid rgba(248,212,122,.35);
+
+    background:rgba(255,255,255,.06);
+
+    color:#fceeb4;
+
+    font-size:14px;
+
+    font-weight:600;
+
+    letter-spacing:.4px;
+
+}
+
+/* Right Side */
+
+.image-container{
+
+    flex:1;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+
+
+/* ==========================================
+        PREMIUM IMAGE CONTAINER
+========================================== */
+
+.image-container{
+
+    position:relative;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    animation:floatImage 6s ease-in-out infinite;
+}
+
+/* ==========================================
+        GOLD FRAME
+========================================== */
+
+.gold-border{
+
+    position:relative;
+
+    width:520px;
+    height:620px;
+
+    padding:12px;
+
+    border-radius:35px;
+
+    overflow:hidden;
+
+    background:#0f2418;
+
+    box-shadow:
+
+    0 0 30px rgba(255,215,120,.15),
+
+    0 0 80px rgba(0,0,0,.8),
+
+    inset 0 0 30px rgba(255,255,255,.03);
+
+}
+
+/* Rotating Gold Border */
+
+.gold-border::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:250%;
+    height:250%;
+
+    left:-75%;
+    top:-75%;
+
+    background:conic-gradient(
+
+        transparent,
+        #C89B3C,
+        #F6D27A,
+        #FFE7B3,
+        #C89B3C,
+        transparent
+
+    );
+
+    animation:rotateBorder 8s linear infinite;
+
+}
+
+/* Inner Background */
+
+.gold-border::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:4px;
+
+    background:#111;
+
+    border-radius:30px;
+
+    z-index:1;
+
+}
+
+/* ==========================================
+        IMAGE
+========================================== */
+
+.gold-border img{
+
+    position:relative;
+
+    z-index:2;
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+    border-radius:26px;
+
+    transition:.8s;
+
+    filter:
+
+    brightness(.95)
+
+    contrast(1.05)
+
+    saturate(1.08);
+
+}
+
+.gold-border:hover img{
+
+    transform:scale(1.06);
+
+    filter:
+
+    brightness(1)
+
+    contrast(1.08)
+
+    saturate(1.2);
+
+}
+
+/* ==========================================
+      OUTER GLOW RING
+========================================== */
+
+.image-container::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:620px;
+    height:620px;
+
+    border-radius:50%;
+
+    background:
+
+    radial-gradient(circle,
+
+    rgba(255,215,120,.16),
+
+    transparent 70%);
+
+    filter:blur(35px);
+
+    animation:pulseGlow 5s ease-in-out infinite;
+
+}
+
+/* ==========================================
+          SMALL GOLD DOTS
+========================================== */
+
+.image-container::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:14px;
+    height:14px;
+
+    border-radius:50%;
+
+    background:#FFD978;
+
+    right:30px;
+    top:40px;
+
+    box-shadow:
+
+    -520px 500px #FFD978,
+
+    -500px 30px #C89B3C,
+
+    20px 520px #C89B3C;
+
+}
+
+/* ==========================================
+          FLOATING PARTICLES
+========================================== */
+
+.particles{
+
+    position:fixed;
+
+    inset:0;
+
+    overflow:hidden;
+
+    pointer-events:none;
+
+    z-index:-2;
+
+}
+
+.particles span{
+
+    position:absolute;
+
+    display:block;
+
+    width:8px;
+    height:8px;
+
+    border-radius:50%;
+
+    background:#FFD978;
+
+    opacity:.35;
+
+    animation:particleFloat linear infinite;
+
+}
+
+/* Individual Positions */
+
+.particles span:nth-child(1){
+
+    left:10%;
+    animation-duration:11s;
+    animation-delay:0s;
+
+}
+
+.particles span:nth-child(2){
+
+    left:20%;
+    animation-duration:16s;
+    animation-delay:3s;
+
+}
+
+.particles span:nth-child(3){
+
+    left:30%;
+    animation-duration:13s;
+    animation-delay:1s;
+
+}
+
+.particles span:nth-child(4){
+
+    left:42%;
+    animation-duration:17s;
+    animation-delay:5s;
+
+}
+
+.particles span:nth-child(5){
+
+    left:56%;
+    animation-duration:15s;
+    animation-delay:2s;
+
+}
+
+.particles span:nth-child(6){
+
+    left:67%;
+    animation-duration:12s;
+    animation-delay:4s;
+
+}
+
+.particles span:nth-child(7){
+
+    left:75%;
+    animation-duration:14s;
+    animation-delay:0s;
+
+}
+
+.particles span:nth-child(8){
+
+    left:82%;
+    animation-duration:16s;
+    animation-delay:2s;
+
+}
+
+.particles span:nth-child(9){
+
+    left:90%;
+    animation-duration:11s;
+    animation-delay:1s;
+
+}
+
+.particles span:nth-child(10){
+
+    left:96%;
+    animation-duration:18s;
+    animation-delay:6s;
+
+}
+
+/* ==========================================
+        HERO ANIMATIONS
+========================================== */
+
+.hero-content p{
+
+    animation:fadeUp .8s ease forwards;
+
+}
+
+.hero-content h1{
+
+    animation:fadeUp 1s ease forwards;
+
+}
+
+.hero-content span{
+
+    animation:fadeUp 1.2s ease forwards;
+
+}
+
+/* ==========================================
+          KEYFRAMES
+========================================== */
+
+@keyframes rotateBorder{
+
+    from{
+
+        transform:rotate(0deg);
+
+    }
+
+    to{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+
+@keyframes floatImage{
+
+    0%{
+
+        transform:translateY(0px);
+
+    }
+
+    50%{
+
+        transform:translateY(-18px);
+
+    }
+
+    100%{
+
+        transform:translateY(0px);
+
+    }
+
+}
+
+@keyframes pulseGlow{
+
+    0%{
+
+        transform:scale(.95);
+
+        opacity:.3;
+
+    }
+
+    50%{
+
+        transform:scale(1.05);
+
+        opacity:.55;
+
+    }
+
+    100%{
+
+        transform:scale(.95);
+
+        opacity:.3;
+
+    }
+
+}
+
+@keyframes particleFloat{
+
+    from{
+
+        transform:
+
+        translateY(100vh)
+
+        scale(.4);
+
+    }
+
+    to{
+
+        transform:
+
+        translateY(-15vh)
+
+        scale(1.3);
+
+    }
+
+}
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:
+
+        translateY(40px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+
+        translateY(0);
+
+    }
+
+}
+
+
+/* ==========================================
+            RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width:1200px){
+
+    .hero{
+
+        gap:40px;
+
+    }
+
+    .hero-content h1{
+
+        font-size:58px;
+
+    }
+
+    .gold-border{
+
+        width:440px;
+        height:540px;
+
+    }
+
+}
+
+@media (max-width:992px){
+
+    nav{
+
+        padding:0 5%;
+
+    }
+
+    nav ul{
+
+        gap:22px;
+
+    }
+
+    nav button{
+
+        padding:12px 22px;
+
+    }
+
+    .hero{
+
+        flex-direction:column;
+
+        justify-content:center;
+
+        text-align:center;
+
+        padding-top:150px;
+
+    }
+
+    .hero-content{
+
+        order:2;
+
+    }
+
+    .image-container{
+
+        order:1;
+
+    }
+
+    .hero-content span{
+
+        margin:auto;
+
+    }
+
+}
+
+@media (max-width:768px){
+
+    nav{
+
+        height:75px;
+
+    }
+
+    nav ul{
+
+        display:none;
+
+    }
+
+    .logo{
+
+        font-size:24px;
+
+        letter-spacing:5px;
+
+    }
+
+    nav button{
+
+        padding:10px 18px;
+
+        font-size:14px;
+
+    }
+
+    .hero{
+
+        padding:120px 25px 60px;
+
+    }
+
+    .hero-content h1{
+
+        font-size:44px;
+
+    }
+
+    .hero-content span{
+
+        font-size:16px;
+
+        line-height:30px;
+
+    }
+
+    .gold-border{
+
+        width:340px;
+        height:420px;
+
+    }
+
+}
+
+@media (max-width:480px){
+
+    .hero-content h1{
+
+        font-size:34px;
+
+    }
+
+    .hero-content p{
+
+        letter-spacing:2px;
+
+    }
+
+    .gold-border{
+
+        width:280px;
+        height:360px;
+
+    }
+
+}
+
+/* ==========================================
+            NAVBAR SCROLL EFFECT
+========================================== */
+
+nav.scrolled{
+
+    height:72px;
+
+    background:rgba(8,8,8,.95);
+
+    border-bottom:1px solid rgba(248,212,122,.2);
+
+    box-shadow:
+
+    0 15px 40px rgba(0,0,0,.35);
+
+}
+
+/* ==========================================
+            BUTTON RIPPLE
+========================================== */
+
+nav button{
+
+    overflow:hidden;
+
+    position:relative;
+
+}
+
+nav button::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:0;
+    height:0;
+
+    left:50%;
+    top:50%;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.18);
+
+    transform:translate(-50%,-50%);
+
+    transition:.55s;
+
+}
+
+nav button:hover::before{
+
+    width:320px;
+    height:320px;
+
+}
+
+/* ==========================================
+          LINK GLOW
+========================================== */
+
+nav ul li:hover{
+
+    text-shadow:
+
+    0 0 12px rgba(248,212,122,.5);
+
+}
+
+/* ==========================================
+        IMAGE SHINE EFFECT
+========================================== */
+
+.gold-border{
+
+    overflow:hidden;
+
+}
+
+.gold-border::selection{
+
+    background:none;
+
+}
+
+.gold-border .shine{
+
+    display:none;
+
+}
+
+.gold-border:hover::after{
+
+    box-shadow:
+
+    inset 0 0 30px rgba(255,255,255,.05);
+
+}
+
+/* ==========================================
+            GLASS EFFECT
+========================================== */
+
+.gold-border{
+
+    backdrop-filter:blur(20px);
+
+}
+
+/* ==========================================
+      TEXT SELECTION
+========================================== */
+
+::selection{
+
+    background:#F8D47A;
+
+    color:#111;
+
+}
+
+/* ==========================================
+      SCROLLBAR
+========================================== */
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#090909;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#C89B3C;
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#F8D47A;
+
+}
+
+/* ==========================================
+      IMAGE HOVER DEPTH
+========================================== */
+
+.image-container{
+
+    perspective:1200px;
+
+}
+
+.gold-border:hover{
+
+    transform:
+
+    rotateY(6deg)
+
+    rotateX(3deg)
+
+    scale(1.02);
+
+    transition:.7s;
+
+}
+
+/* ==========================================
+      HERO CONTENT ANIMATION
+========================================== */
+
+.hero-content{
+
+    animation:heroAppear 1.4s ease;
+
+}
+
+@keyframes heroAppear{
+
+    from{
+
+        opacity:0;
+
+        transform:
+
+        translateX(-70px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+
+        translateX(0);
+
+    }
+
+}
+
+/* ==========================================
+      IMAGE APPEAR
+========================================== */
+
+.image-container{
+
+    animation:imageAppear 1.6s ease;
+
+}
+
+@keyframes imageAppear{
+
+    from{
+
+        opacity:0;
+
+        transform:
+
+        translateX(90px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+
+        translateX(0);
+
+    }
+
+}
+
+/* ==========================================
+      PREMIUM BACKGROUND LIGHTS
+========================================== */
+
+.hero::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:500px;
+    height:500px;
+
+    left:-180px;
+    top:180px;
+
+    background:
+
+    radial-gradient(circle,
+
+    rgba(255,215,120,.08),
+
+    transparent 70%);
+
+    filter:blur(80px);
+
+    z-index:-2;
+
+}
+
+.hero::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:450px;
+    height:450px;
+
+    right:-120px;
+    bottom:-120px;
+
+    background:
+
+    radial-gradient(circle,
+
+    rgba(255,215,120,.05),
+
+    transparent 70%);
+
+    filter:blur(80px);
+
+    z-index:-2;
+
+}
+
+/* ==========================================
+      SMOOTH TRANSITIONS
+========================================== */
+
+a,
+button,
+img,
+.gold-border,
+.logo{
+
+    transition:
+
+    all .45s ease;
+
 }
