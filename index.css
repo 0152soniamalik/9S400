@@ -1,5 +1,10 @@
-div{
+#my-div{
     background-color: aquamarine;
     height:200px;
+    width: 200px;
+}
+#my-div2{
+    background-color: lightcoral;
+    height: 200px;
     width: 200px;
 }
