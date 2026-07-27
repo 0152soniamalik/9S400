@@ -1,5 +1,16 @@
-div{
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin-top: 50px;
+}
+
+#my-div {
     background-color: aquamarine;
-    height:200px;
+    height: 200px;
     width: 200px;
+    margin: 20px auto;
+    border: 2px solid black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
