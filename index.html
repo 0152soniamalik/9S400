@@ -7,18 +7,16 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-    <div id="myDiv"></div>
-
-    <input
-        type="text"
-        id="colorInput"
-        placeholder="Enter a color (e.g. red, blue)"
-    >
-
-    <button id="myButton">Change Color</button>
-
+    <div id="my-div">I am a div</div>
+    <button id="my-button">Click Me</button>
+    <button id="alert">Click me to Raise an alert</button>
     <script src="index.js"></script>
 
 </body>
+<script>
+    let btn=document.getElementById('alert');
+    btn.addEventListener('click',()=>{
+        alert("Alert Button has been Clicked!");
+    });
+</script>
 </html>
